@@ -1,0 +1,17 @@
+*This section was originally included in the FERMO [preprint](https://www.biorxiv.org/content/10.1101/2022.12.21.521422v1.full).*
+
+## Antimicrobial activity testing
+
+Testing of antimicrobial activity of strains was performed by agar diffusion assay in Naicons Srl. laboratories (Milan, Italy). Briefly, Staphylococcus aureus L100 (Naicons Srl. Milan, Italy) was inoculated in 30 mL of liquefied hand warm Müller-Hinton Agar, with a final concentration of 1×10⁵ CFU x mL⁻¹. After solidification, 10 μL of each sample (dissolved in a 50 % methanol in water solution (v/v)) was applied as a distinct droplet and left to dry. As positive control, 5 μL of a solution of Apramycin 5 mg x mL⁻¹ in sterile water was applied in a likewise fashion. As negative control, 10 μL of a 50 % methanol in water solution (v/v) was applied. Plates were incubated at 37 °C overnight. Samples showing growth inhibition are specified in the file [case_study_bioactivity_qualitative.csv](https://github.com/fermo-metabolomics/fermo_core/blob/main/example_data/case_study_bioactivity_qualitative.csv).
+
+## Data availability/Sample selection
+
+Samples were selected based on availability of antimicrobial activity data and data retrieved from **MSV000085376** ([https://doi.org/doi:10.25345/C5412V](https://doi.org/10.25345/C5412V)), originally reported in [this publication](https://doi.org/10.1021/acs.jnatprod.0c00807). Sample metadata is available at [case_study_group_metadata.csv](https://github.com/fermo-metabolomics/fermo_core/blob/main/example_data/case_study_group_metadata.csv).
+
+## MZmine3 pre-processing parameters
+
+For processing, MZmine version 3.2.8 was used. After data import, the following workflow was employed: (A) MassDetection = retention time, auto; MS 1 noise level, 1E3; MS 2 noise level, 2E1. (B) ADAP chromatogram builder  = retention time, auto; MS-level, 1; min group size in no. of scans, 8; group intensity threshold, 5E2; min highest intensity, 1E3; m/z tolerance, 20 ppm. (C) Chromatogram deconvolution = local minimum (feature) resolver; Chromatographic threshold, 85%; Minimum search range RT (absolute), 0.05; Minimum relative height, 0%, Minimum absolute height, 5.0E3; Min ratio of peak top/edge, 1.7; Peak duration range (min) 0.15-1.00; Min # of data points, 5; m/z range MS 2 pairing, 0.02; RT range MS 2 pairing, 0.4 min. (D) 13C Isotope Filter = m/z tolerance, 20 ppm; RT tolerance, 0.2 min; monotonic shape, no; maximum charge, 2; representative isotope, lowest m/z. (E) RANSAC peak alignment = m/z tolerance, 20 ppm; RT tolerance, 0.7 min; RT tolerance after correction, 0.35 min; RANSAC iterations, 100 000; minimum number of points, 50%; threshold value, 0.5; linear model, no; require same charge state, no. (F) Duplicate peak filter = filter mode, new average; m/z tolerance, 0.01 m/z or 20 ppm; RT tolerance, 0.1 min. Molecular features with a retention time <1.5 min or >20 min were excluded to remove the initial solvent peak and the column wash phase, respectively. The resulting molecular feature list contained 143 entries and was exported via ‘Feature list methods’ → ‘Export feature list’ → ‘GNPS feature based molecular networking’ with settings = merge MS/MS, no; Filter rows, ALL; Feature intensity, Peak height; CSV export, ALL.
+
+## `fermo_core` processing parameters
+
+Processing parameters can be found in the [case_study_parameters.json](https://github.com/fermo-metabolomics/fermo_core/blob/main/example_data/case_study_parameters.json) file.
